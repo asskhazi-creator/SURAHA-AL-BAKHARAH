@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e5128">
+    <meta name="description" content="Surah Al-Baqarah - Complete Quran Chapter">
+    <title>Surah Al-Baqarah - سورة البقرة</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e5128;
+            --secondary-color: #4e9f3d;
+            --accent-color: #d8e9a8;
+            --text-color: #333;
+            --bg-color: #f5f5f5;
+            --card-bg: #ffffff;
+            --font-size-base: 18px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .header .arabic-title {
+            font-size: 32px;
+            font-family: 'Traditional Arabic', 'Arial', serif;
+            margin-bottom: 10px;
+        }
+
+        .controls {
+            background: var(--card-bg);
+            padding: 15px;
+            margin: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 120px;
+            z-index: 99;
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .control-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            background: var(--secondary-color);
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn.active {
+            background: var(--primary-color);
+            box-shadow: 0 0 10px rgba(30, 81, 40, 0.5);
+        }
+
+        .font-size-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .font-size-control button {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .font-size-display {
+            min-width: 50px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .verse-card {
+            background: var(--card-bg);
+            margin: 15px 10px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .verse-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .verse-number {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            width: 35px;
+            height: 35px;
+            line-height: 35px;
+            text-align: center;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Arial', serif;
+            font-size: var(--font-size-base);
+            line-height: 2;
+            text-align: right;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            direction: rtl;
+        }
+
+        .translation {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+            font-size: calc(var(--font-size-base) * 0.85);
+            line-height: 1.8;
+        }
+
+        .translation.english {
+            color: #2c5f2d;
+        }
+
+        .translation.urdu {
+            font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+            direction: rtl;
+            color: #1a4d2e;
+        }
+
+        .translation.kannada {
+            color: #3d5a45;
+        }
+
+        .audio-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .audio-btn {
+            padding: 6px 12px;
+            border: 2px solid var(--secondary-color);
+            background: white;
+            color: var(--secondary-color);
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .audio-btn:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .audio-btn.playing {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 18px;
+            color: var(--secondary-color);
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--secondary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .bookmark-btn {
+            float: left;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #ccc;
+            transition: color 0.3s;
+        }
+
+        .bookmark-btn.bookmarked {
+            color: gold;
+        }
+
+        .dark-mode {
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --text-color: #e0e0e0;
+        }
+
+        .dark-mode .verse-card {
+            background: var(--card-bg);
+        }
+
+        .dark-mode .controls {
+            background: var(--card-bg);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 20px;
+            }
+            
+            .header .arabic-title {
+                font-size: 26px;
+            }
+            
+            .controls {
+                top: 100px;
+            }
+            
+            .control-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+
+        .install-prompt {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .install-prompt button {
+            margin: 10px 5px;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .install-btn {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .dismiss-btn {
+            background: transparent;
+            color: white;
+            border: 1px solid white !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="arabic-title">سورة البقرة</div>
+        <h1>Surah Al-Baqarah</h1>
+        <p>The Cow - Chapter 2</p>
+    </div>
+
+    <div class="controls">
+        <div class="control-group">
+            <input type="text" class="search-box" id="searchBox" placeholder="Search verses...">
+        </div>
+        
+        <div class="control-group">
+            <div class="font-size-control">
+                <button class="btn" onclick="changeFontSize(-2)">-</button>
+                <span class="font-size-display" id="fontSizeDisplay">18</span>
+                <button class="btn" onclick="changeFontSize(2)">+</button>
+                <span>Font Size</span>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <button class="btn" onclick="toggleTranslation('english')">English</button>
+            <button class="btn" onclick="toggleTranslation('urdu')">اردو</button>
+            <button class="btn" onclick="toggleTranslation('kannada')">ಕನ್ನಡ</button>
+            <button class="btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+        </div>
+
+        <div class="control-group">
+            <button class="btn" onclick="playAllAudio()">▶ Play All</button>
+            <button class="btn" onclick="stopAllAudio()">⏹ Stop</button>
+            <button class="btn" onclick="showBookmarks()">🔖 Bookmarks</button>
+        </div>
+    </div>
+
+    <div id="versesContainer">
+        <div class="loading">
+            <div class="spinner"></div>
+            <p>Loading Surah Al-Baqarah...</p>
+        </div>
+    </div>
+
+    <div id="installPrompt" class="install-prompt hidden">
+        <p>Install this app on your home screen for offline access!</p>
+        <button class="install-btn" onclick="installApp()">Install</button>
+        <button class="dismiss-btn" onclick="dismissInstall()">Later</button>
+    </div>
+
+    <script>
+        let verses = [];
+        let currentFontSize = 18;
+        let showEnglish = true;
+        let showUrdu = true;
+        let showKannada = true;
+        let bookmarks = JSON.parse(localStorage.getItem('baqarah_bookmarks') || '[]');
+        let deferredPrompt;
+        let currentAudio = null;
+
+        // Create inline manifest
+        const manifest = {
+            name: "Surah Al-Baqarah - سورة البقرة",
+            short_name: "Al-Baqarah",
+            description: "Complete Surah Al-Baqarah with Audio and Translations",
+            start_url: "./",
+            display: "standalone",
+            background_color: "#1e5128",
+            theme_color: "#1e5128",
+            icons: [
+                {
+                    src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' fill='%231e5128'/><text x='96' y='120' font-size='80' text-anchor='middle' fill='white' font-family='Arial'>ب</text></svg>",
+                    sizes: "192x192",
+                    type: "image/svg+xml"
+                },
+                {
+                    src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' fill='%231e5128'/><text x='256' y='320' font-size='220' text-anchor='middle' fill='white' font-family='Arial'>ب</text></svg>",
+                    sizes: "512x512",
+                    type: "image/svg+xml"
+                }
+            ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = manifestURL;
+        document.head.appendChild(manifestLink);
+
+        // Create inline service worker
+        const swCode = `
+            const CACHE_NAME = 'baqarah-v1';
+            const urlsToCache = ['./', './index.html'];
+
+            self.addEventListener('install', event => {
+                event.waitUntil(
+                    caches.open(CACHE_NAME)
+                        .then(cache => cache.addAll(urlsToCache))
+                );
+            });
+
+            self.addEventListener('fetch', event => {
+                event.respondWith(
+                    caches.match(event.request)
+                        .then(response => response || fetch(event.request))
+                );
+            });
+        `;
+
+        const swBlob = new Blob([swCode], {type: 'application/javascript'});
+        const swURL = URL.createObjectURL(swBlob);
+
+        // Load verses from API
+        async function loadVerses() {
+            try {
+                const response = await fetch('https://api.alquran.cloud/v1/surah/2/editions/quran-uthmani,en.sahih,ur.jalandhry,kn.sabri');
+                const data = await response.json();
+                
+                if (data.code === 200) {
+                    processVerses(data.data);
+                    displayVerses();
+                }
+            } catch (error) {
+                console.error('Error loading verses:', error);
+                loadOfflineVerses();
+            }
+        }
+
+        function processVerses(data) {
+            const arabic = data[0];
+            const english = data[1];
+            const urdu = data[2];
+            const kannada = data[3];
+
+            verses = arabic.ayahs.map((ayah, index) => ({
+                number: ayah.numberInSurah,
+                arabic: ayah.text,
+                english: english.ayahs[index].text,
+                urdu: urdu.ayahs[index].text,
+                kannada: kannada.ayahs[index].text,
+                audioUrl: `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${ayah.number}.mp3`
+            }));
+        }
+
+        function loadOfflineVerses() {
+            const offlineVerses = [
+                {
+                    number: 1,
+                    arabic: "الٓمٓ",
+                    english: "Alif, Lam, Meem.",
+                    urdu: "الم",
+                    kannada: "ಅಲಿಫ್ ಲಾಮ್ ಮೀಮ್",
+                    audioUrl: "https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3"
+                },
+                {
+                    number: 2,
+                    arabic: "ذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ",
+                    english: "This is the Book about which there is no doubt, a guidance for those conscious of Allah.",
+                    urdu: "یہ وہ کتاب ہے جس میں کوئی شک نہیں، پرہیزگاروں کے لیے ہدایت ہے",
+                    kannada: "ಇದು ಸಂದೇಹವಿಲ್ಲದ ಗ್ರಂಥ, ದೇವಭೀರುಗಳಿಗೆ ಮಾರ್ಗದರ್ಶನ",
+                    audioUrl: "https://cdn.islamic.network/quran/audio/128/ar.alafasy/2.mp3"
+                }
+            ];
+            verses = offlineVerses;
+            displayVerses();
+        }
+
+        function displayVerses(filter = '') {
+            const container = document.getElementById('versesContainer');
+            container.innerHTML = '';
+
+            const filteredVerses = verses.filter(verse => {
+                if (!filter) return true;
+                const searchLower = filter.toLowerCase();
+                return verse.arabic.includes(filter) ||
+                       verse.english.toLowerCase().includes(searchLower) ||
+                       verse.urdu.includes(filter) ||
+                       verse.kannada.toLowerCase().includes(searchLower);
+            });
+
+            if (filteredVerses.length === 0) {
+                container.innerHTML = '<div class="loading">No verses found</div>';
+                return;
+            }
+
+            filteredVerses.forEach(verse => {
+                const verseCard = document.createElement('div');
+                verseCard.className = 'verse-card';
+                verseCard.id = `verse-${verse.number}`;
+
+                const isBookmarked = bookmarks.includes(verse.number);
+
+                verseCard.innerHTML = `
+                    <button class="bookmark-btn ${isBookmarked ? 'bookmarked' : ''}" 
+                            onclick="toggleBookmark(${verse.number})">
+                        ${isBookmarked ? '★' : '☆'}
+                    </button>
+                    <div class="verse-number">${verse.number}</div>
+                    
+                    <div class="arabic-text">${verse.arabic}</div>
+                    
+                    ${showEnglish ? `<div class="translation english">
+                        <strong>English:</strong> ${verse.english}
+                    </div>` : ''}
+                    
+                    ${showUrdu ? `<div class="translation urdu">
+                        <strong>اردو:</strong> ${verse.urdu}
+                    </div>` : ''}
+                    
+                    ${showKannada ? `<div class="translation kannada">
+                        <strong>ಕನ್ನಡ:</strong> ${verse.kannada}
+                    </div>` : ''}
+                    
+                    <div class="audio-controls">
+                        <button class="audio-btn" onclick="playVerseAudio(${verse.number}, this)">
+                            🔊 Arabic Audio
+                        </button>
+                        <button class="audio-btn" onclick="playTranslationAudio(${verse.number}, 'en', this)">
+                            🇬🇧 English
+                        </button>
+                        <button class="audio-btn" onclick="playTranslationAudio(${verse.number}, 'ur', this)">
+                            🇵🇰 اردو
+                        </button>
+                        <button class="audio-btn" onclick="playTranslationAudio(${verse.number}, 'kn', this)">
+                            🇮🇳 ಕನ್ನಡ
+                        </button>
+                    </div>
+                `;
+
+                container.appendChild(verseCard);
+            });
+        }
+
+        function changeFontSize(change) {
+            currentFontSize = Math.max(12, Math.min(40, currentFontSize + change));
+            document.documentElement.style.setProperty('--font-size-base', currentFontSize + 'px');
+            document.getElementById('fontSizeDisplay').textContent = currentFontSize;
+            localStorage.setItem('baqarah_fontSize', currentFontSize);
+        }
+
+        function toggleTranslation(lang) {
+            if (lang === 'english') showEnglish = !showEnglish;
+            if (lang === 'urdu') showUrdu = !showUrdu;
+            if (lang === 'kannada') showKannada = !showKannada;
+            
+            displayVerses(document.getElementById('searchBox').value);
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('baqarah_darkMode', isDark);
+        }
+
+        function playVerseAudio(verseNumber, button) {
+            stopAllAudio();
+            const verse = verses.find(v => v.number === verseNumber);
+            if (verse) {
+                currentAudio = new Audio(verse.audioUrl);
+                currentAudio.play();
+                button.classList.add('playing');
+                currentAudio.onended = () => button.classList.remove('playing');
+            }
+        }
+
+        function playTranslationAudio(verseNumber, lang, button) {
+            stopAllAudio();
+            const verse = verses.find(v => v.number === verseNumber);
+            if (verse) {
+                let text = '';
+                let langCode = '';
+                
+                if (lang === 'en') {
+                    text = verse.english;
+                    langCode = 'en-US';
+                } else if (lang === 'ur') {
+                    text = verse.urdu;
+                    langCode = 'ur-PK';
+                } else if (lang === 'kn') {
+                    text = verse.kannada;
+                    langCode = 'kn-IN';
+                }
+
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = langCode;
+                    utterance.rate = 0.8;
+                    speechSynthesis.speak(utterance);
+                    button.classList.add('playing');
+                    utterance.onend = () => button.classList.remove('playing');
+                    currentAudio = utterance;
+                } else {
+                    alert('Audio playback not supported in this browser');
+                }
+            }
+        }
+
+        function playAllAudio() {
+            let currentIndex = 0;
+            
+            function playNext() {
+                if (currentIndex >= verses.length) return;
+                
+                const verse = verses[currentIndex];
+                const audio = new Audio(verse.audioUrl);
+                audio.play();
+                
+                const verseCard = document.getElementById(`verse-${verse.number}`);
+                if (verseCard) {
+                    verseCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                
+                audio.onended = () => {
+                    currentIndex++;
+                    setTimeout(playNext, 500);
+                };
+                
+                currentAudio = audio;
+            }
+            
+            playNext();
+        }
+
+        function stopAllAudio() {
+            if (currentAudio) {
+                if (currentAudio instanceof Audio) {
+                    currentAudio.pause();
+                    currentAudio.currentTime = 0;
+                } else if ('speechSynthesis' in window) {
+                    speechSynthesis.cancel();
+                }
+                currentAudio = null;
+            }
+            
+            document.querySelectorAll('.audio-btn.playing').forEach(btn => {
+                btn.classList.remove('playing');
+            });
+        }
+
+        function toggleBookmark(verseNumber) {
+            const index = bookmarks.indexOf(verseNumber);
+            if (index > -1) {
+                bookmarks.splice(index, 1);
+            } else {
+                bookmarks.push(verseNumber);
+            }
+            localStorage.setItem('baqarah_bookmarks', JSON.stringify(bookmarks));
+            displayVerses(document.getElementById('searchBox').value);
+        }
+
+        function showBookmarks() {
+            if (bookmarks.length === 0) {
+                alert('No bookmarks yet. Click the star icon on any verse to bookmark it.');
+                return;
+            }
+            
+            const container = document.getElementById('versesContainer');
+            container.innerHTML = '<div class="loading">Showing Bookmarked Verses</div>';
+            
+            const bookmarkedVerses = verses.filter(v => bookmarks.includes(v.number));
+            displayVerses();
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+                bookmarkedVerses.forEach(verse => {
+                    const verseCard = document.createElement('div');
+                    verseCard.className = 'verse-card';
+                    verseCard.id = `verse-${verse.number}`;
+                    
+                    verseCard.innerHTML = `
+                        <button class="bookmark-btn bookmarked" onclick="toggleBookmark(${verse.number})">★</button>
+                        <div class="verse-number">${verse.number}</div>
+                        <div class="arabic-text">${verse.arabic}</div>
+                        ${showEnglish ? `<div class="translation english"><strong>English:</strong> ${verse.english}</div>` : ''}
+                        ${showUrdu ? `<div class="translation urdu"><strong>اردو:</strong> ${verse.urdu}</div>` : ''}
+                        ${showKannada ? `<div class="translation kannada"><strong>ಕನ್ನಡ:</strong> ${verse.kannada}</div>` : ''}
+                    `;
+                    
+                    container.appendChild(verseCard);
+                });
+            }, 100);
+        }
+
+        // Search functionality
+        document.getElementById('searchBox').addEventListener('input', (e) => {
+            displayVerses(e.target.value);
+        });
+
+        // PWA Install
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPrompt').classList.remove('hidden');
+        });
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    deferredPrompt = null;
+                    document.getElementById('installPrompt').classList.add('hidden');
+                });
+            }
+        }
+
+        function dismissInstall() {
+            document.getElementById('installPrompt').classList.add('hidden');
+        }
+
+        // Load saved settings
+        window.addEventListener('load', () => {
+            const savedFontSize = localStorage.getItem('baqarah_fontSize');
+            if (savedFontSize) {
+                currentFontSize = parseInt(savedFontSize);
+                document.documentElement.style.setProperty('--font-size-base', currentFontSize + 'px');
+                document.getElementById('fontSizeDisplay').textContent = currentFontSize;
+            }
+
+            const savedDarkMode = localStorage.getItem('baqarah_darkMode');
+            if (savedDarkMode === 'true') {
+                document.body.classList.add('dark-mode');
+            }
+
+            loadVerses();
+        });
+
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register(swURL)
+                .then(reg => console.log('Service Worker registered'))
+                .catch(err => console.log('Service Worker registration failed', err));
+        }
+    </script>
+</body>
+</html>
